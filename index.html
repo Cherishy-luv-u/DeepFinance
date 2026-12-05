@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html data-page-node-id="71Lf45BUX2NrlbE7ClFdMY" lang="zh-CN">
+<head data-page-node-id="s8vLv2lCfqKwj1TfE0GV6q">
+<script data-page-node-id="yeqPOH3pmVN72fJ6LoBlL3" src="/page/page_comm/inject.js"></script>
+  <meta data-page-node-id="Lx2C9NDidHAS3g9kcFirqa" charset="UTF-8">
+  <meta data-page-node-id="Tkcc9m8ogaay7SMODPpcDx" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport">
+  <meta data-page-node-id="RMpnXsB84oqXF4uGlX6sfA" content="#3B5BDB" name="theme-color">
+  <title data-page-node-id="9NbMxplq74q9PPmEzguLQ5" data-pnid-children="sNMJAePXcBZGkIpk0KvrmT">DeepFinance · 智能记账</title>
+  <link data-page-node-id="FbMkIcdQb9tIcBs2B6GPOt" href="styles.css?v=18" rel="stylesheet">
+  <script data-page-node-id="m7EpX2biHPrlfxF75WLkWZ" src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
+</head>
+<body data-page-node-id="l0sMFouTsCS4SDcIHUnQ39">
+  <!--pnid:jNVLoDnxE0gekenWNvhGU2--><!-- ============ MAIN APP ============ -->
+  <section data-page-node-id="AN4UnefEX0Ddud9Su5oLFD" class="app-view" id="appView">
+    <header data-page-node-id="fSE5qZQr5gNyUHb6R5pqBz" class="app-header">
+      <div data-page-node-id="b1AhVW2voFKquliiMePPNo" class="header-bg-shape shape-a"></div>
+      <div data-page-node-id="PBYIzdBJllrev0DG6NWWI5" class="header-bg-shape shape-b"></div>
+      <div data-page-node-id="bDEDShB3RLQr90bODiU3j0" class="header-top">
+        <div data-page-node-id="gfzTZmPWvizyPgTSO5FUYt" class="app-title">
+          <span data-page-node-id="QyONT08GLz76LmZNT3Zb13" aria-hidden="true" class="brand-mark">
+            <svg data-page-node-id="IMCoGONYb4EOGMVzNPvOZ9" height="20" viewBox="0 0 32 32" width="20">
+              <path data-page-node-id="Go5A2T7vpUYA4t2bfKtFWD" d="M6 22 L13 14 L18 19 L26 9" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+              <path data-page-node-id="D9GmzV003mFFKx6Ctjopo0" d="M21 9 L26 9 L26 14" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+            </svg>
+          </span>
+          <span data-page-node-id="mjQpSrxxbICz30lnrX3MNS" class="brand-text">
+            <span data-page-node-id="Sf5VnaCFIKQjZsnQw5AIKU" class="brand-name"><!--pnid:KSNNAMF4teMh91xUF4UKfT-->DeepFinance</span>
+            <span data-page-node-id="afXGTtekVlQtIvc95arD0W" class="brand-tagline"><!--pnid:lCYLjcMVn8HXZZdQfJ6s1b-->洞察每一笔收支</span>
+          </span>
+        </div>
+        <div data-page-node-id="1kz48MOxZbqmnWdDluAH9q" class="month-nav">
+          <button data-page-node-id="PrbRsxzZ7Qlr99hAOz56JA" aria-label="上个月" class="month-arrow" id="prevMonth"><!--pnid:6CxpvFkaP6Pgtx6YZYEvpg-->‹</button>
+          <button data-page-node-id="Tqs6yxXORROPySlmIErNNj" class="month-label" id="monthLabel"><!--pnid:nub6nXu6pmZMxTF0PTfqXx-->2026年11月</button>
+          <button data-page-node-id="8iCFj4ClaP5ia1FdkXaoBe" aria-label="下个月" class="month-arrow" id="nextMonth"><!--pnid:SheYhOpMmuaSa5CkEAJZIL-->›</button>
+        </div>
+      </div>
+      <div data-page-node-id="O0Jcxzd1VYT4G9sXcaxJjW" class="summary-card">
+        <div data-page-node-id="MXsfZYkvZ6vT2qTdSr2Fex" class="summary-row">
+          <div data-page-node-id="3eZk0cU2x7ztgvI2qz7JFb" class="summary-item">
+            <span data-page-node-id="jdoVelxt6LWtyZpPF9a7uz" class="summary-label"><!--pnid:WScQItQV70HrVc91fdB8JF-->本月支出</span>
+            <span data-page-node-id="xVgo89PCEgh4x20SFz3sMH" class="summary-value expense"><!--pnid:X96iRifsCMTzUmWbN8UNym-->¥ <b data-page-node-id="3gObY3KlAGbLP9GX6yLzyA" id="monthExpense"><!--pnid:4Rw6qDydrtl6l5tRY7wrVR-->0.00</b></span>
+          </div>
+          <div data-page-node-id="7NOhgeQOUOez1YCn6Fc6yZ" class="summary-divider"></div>
+          <div data-page-node-id="P0AY6a0kb6JaD1Lwx9QemD" class="summary-item">
+            <span data-page-node-id="tLnZ5uNdMC2PGDQApAUhc9" class="summary-label"><!--pnid:s8xdi4npbcxbDVCEFApEOT-->本月收入</span>
+            <span data-page-node-id="HZJeQpzCRyjxXBSmCxfLFZ" class="summary-value income"><!--pnid:DJSnI7j2oS0A8c3ZsLoePh-->¥ <b data-page-node-id="Sg5y7d9cH3AZMk9Hwjmb0H" id="monthIncome"><!--pnid:IveGU9GS7iGz7GbfSZsp6k-->0.00</b></span>
+          </div>
+          <div data-page-node-id="IS36FR41GS2yqcUtoVPStk" class="summary-divider"></div>
+          <div data-page-node-id="SCbrA9S80vzw3ZJi9lXr7u" class="summary-item">
+            <span data-page-node-id="Q76aQD5hUBa6OigTknnUpX" class="summary-label"><!--pnid:cELMrXYjRpkuwieWhm3mQZ-->本月结余</span>
+            <span data-page-node-id="cNHirdm97crSPESRwErbXu" class="summary-value balance"><!--pnid:vw8gy0EjKTM5wH6gejtNLP-->¥ <b data-page-node-id="aiyiEbuOmKYODYUNFHARlD" id="monthBalance"><!--pnid:w6wbrKUpHhayt75NMR0tnZ-->0.00</b></span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main data-page-node-id="itqynt0COmRY9Ti8tKs86F" class="app-main" id="mainContent">
+      <!--pnid:NTHD4G2yXOJEKyMd94Cm25--><!-- 明细 -->
+      <div data-page-node-id="K9vSlH70Ia47S1KHWiJXpE" class="panel" id="listPanel">
+        <!--pnid:jaJe10qTP5SHLxm5P0hrib--><!--pnid:QUICK_ENTRIES-->
+        <div data-page-node-id="479xoHaBQiN0jw9VTrNPGl" class="quick-entries" id="quickEntries">
+          <button data-page-node-id="8H0jeK7yQ1OTxsD5mdFKsC" class="quick-entry" id="entryBills" type="button">
+            <span data-page-node-id="CHEy7iCpVVPF8Dxo3VaAzb" class="qe-icon qe-bills"><!--pnid:acJDqneMw5sEMeWnjc5WmM-->📋</span>
+            <span data-page-node-id="lzxh32a9XkibhvNDgf2sGz" class="qe-title"><!--pnid:tsYtqTwfVk8h70JXSLQ1a1-->账单</span>
+            <span data-page-node-id="XDjmyTnITAWlWcMkLhC8OW" class="qe-sub" id="entryBillsSub"><!--pnid:AB5anEmehy37wESeLYs8P8-->本月 0 笔</span>
+          </button>
+          <button data-page-node-id="V86V09ljJDPM5j7RF8w412" class="quick-entry" id="entryBudget" type="button">
+            <span data-page-node-id="1wAMsF7KbL4SuO65SdH5LG" class="qe-icon qe-budget"><!--pnid:veyzam5SD5viXWFhVzKR1o-->🎯</span>
+            <span data-page-node-id="soZTjh58Akzrz9CVPMPSMe" class="qe-title"><!--pnid:RLZi6zAGiF58bKDPab5V50-->预算</span>
+            <span data-page-node-id="j90VNhBIJHqTAwU9P18qYn" class="qe-sub" id="entryBudgetSub"><!--pnid:3S8N7nmbhKuBArrD4af2RS-->未设置</span>
+          </button>
+          <button data-page-node-id="Cwf3MAE89CBxsuQmINWYk3" class="quick-entry" id="entryAssets" type="button">
+            <span data-page-node-id="9BgXHrl4wHVjWiHAENT9X3" class="qe-icon qe-assets"><!--pnid:LD6cSHrtx2hRiGznDh4nNl-->💎</span>
+            <span data-page-node-id="cMnDdFbtA7x22vkmyxs74t" class="qe-title"><!--pnid:QAyeLO0FquHoeN79EPsTwe-->资产管家</span>
+            <span data-page-node-id="hWNUuml9a12PDT1evVX6Lp" class="qe-sub" id="entryAssetsSub"><!--pnid:LGPlgNghq1lM4VLkmyJTsD-->¥ 0.00</span>
+          </button>
+        </div>
+        <!--pnid:p8PcCbOpJLqUvpo3oqEAfW--><!-- 微信闪记 -->
+        <div data-page-node-id="xFAmCrzwBLGhAU1KyckRjv" class="wx-quick-card" id="wxQuickCard">
+          <div data-page-node-id="mdamlZNLzj1sm971TIP99A" class="wx-quick-head">
+            <span data-page-node-id="k9tRxQ8lmJlMLSyDRsKdu6" class="wx-quick-icon"><!--pnid:qR2Hocx5Mo6DDVPmbVyPDD-->💬</span>
+            <span data-page-node-id="kIaGWIy1R1xetsMHdFMWeN" class="wx-quick-title"><!--pnid:0kBnfNRR6PzODWHn7f3J5l-->微信闪记</span>
+            <span data-page-node-id="19E7PQ8M3Xj2bOudHEYHHY" class="wx-quick-desc"><!--pnid:m1R0jGef1vxtteuLdZ4wDo-->微信支付后，输入金额一键记为今日支出</span>
+          </div>
+          <div data-page-node-id="hmt7sdO4gNvEsfUtR9GHS2" class="wx-quick-row">
+            <span data-page-node-id="4qEsSrUhbT4Wk6t2J0PrKN" class="wx-quick-yen"><!--pnid:FYXv8UqVY45O5xqFjZAb5I-->¥</span>
+            <input data-page-node-id="0FjCmXVjMbTA14JGInedzM" class="wx-quick-input" id="wxQuickAmount" inputmode="decimal" min="0" placeholder="输入微信支付金额" step="0.01" type="number">
+            <button data-page-node-id="LcYWE3RKRH29J6NLYawGBt" class="wx-quick-btn" id="wxQuickSave" type="button"><!--pnid:ZW74VnZbBLnPbqS5cCfjnT-->记一笔</button>
+          </div>
+          <div data-page-node-id="uhzvrxD8fGu8jqG8hPJxsh" class="wx-quick-cats" id="wxQuickCats"></div>
+        </div>
+        <div data-page-node-id="E0l1WkroaHjVMvoqrVAFdb" class="bill-list" id="billList"></div>
+        <div data-page-node-id="4WrcvqNVnyI4DYxn4grWgx" class="empty-state hidden" id="emptyState">
+          <div data-page-node-id="zAh7oZRLouQcemqsM6gjbS" class="empty-illustration">
+            <svg data-page-node-id="R5P9hfVuL4MhTv0lCEwNgh" height="64" viewBox="0 0 64 64" width="64">
+              <rect data-page-node-id="9lpFwhhUCQyGIMYTByAkSg" fill="none" height="46" opacity=".45" rx="7" stroke="currentColor" stroke-width="2.5" width="40" x="12" y="10"/>
+              <path data-page-node-id="gjIxRwYEBB5nTqT0jUYztX" d="M20 24 H44 M20 32 H44 M20 40 H36" opacity=".45" stroke="currentColor" stroke-linecap="round" stroke-width="2.5"/>
+              <circle data-page-node-id="NfNDmzx1TXguCqa1DnAFxM" cx="46" cy="46" fill="var(--card)" r="12"/>
+              <path data-page-node-id="jMWAVqFpWwk06dO1fVOiIo" d="M46 40 V52 M40 46 H52" stroke="currentColor" stroke-linecap="round" stroke-width="2.8"/>
+            </svg>
+          </div>
+          <p data-page-node-id="YIRiVJmPgMmCBrNLdUKqkM"><!--pnid:zKnwS8GxpggfK4To5h5CZs-->这个月还没有账单</p>
+          <span data-page-node-id="D1w5rGNiH8pJHuduEZKznZ"><!--pnid:SI5J3JNwebUTePtb4xAJLc-->点击下方的 + 记下第一笔吧</span>
+        </div>
+      </div>
+
+      <!--pnid:SYcEiAAhx8kvrlVaRIdoDm--><!-- 图表 -->
+      <div data-page-node-id="VPru9BM3svi3Po98oOSrap" class="panel hidden" id="chartPanel">
+        <div data-page-node-id="TcGbbUhh22MiCesZ4sMeA8" class="chart-tabs">
+          <button data-page-node-id="UNC6gXMaFO63jcFKcVsAbz" class="chart-tab active" data-type="expense"><!--pnid:SwFSHHF22WsuO27tjPa70k-->支出构成</button>
+          <button data-page-node-id="koc0muYlHSaJ4JC5KdLRsi" class="chart-tab" data-type="income"><!--pnid:IH0W1JhrnlaJBeDEbppdhS-->收入构成</button>
+        </div>
+        <!--pnid:2xFAPRViTjwAcyLoPv0J25--><!--pnid:CHART_PERIOD_TABS-->
+        <div data-page-node-id="3NuqZtRLJ5M2t2fHf1ue7V" class="period-tabs" id="periodTabs">
+          <button data-page-node-id="MTiu15ejiomB6M5p8dwXUw" class="period-tab" data-period="week"><!--pnid:8G04NJX0bjzD80kE8d0PfN-->周</button>
+          <button data-page-node-id="fHzibMe79wiG6ZvTft2aC8" class="period-tab active" data-period="month"><!--pnid:3jlvN72W8ooSVdpNTSPadt-->月</button>
+          <button data-page-node-id="Mi4U4CVWhxXQvp1i6QaePg" class="period-tab" data-period="year"><!--pnid:mH4Wo8tB5rUCSw6OtF0N6C-->年</button>
+        </div>
+        <!--pnid:ONt2lI5GGEU8G2UlPAMrZm--><!--pnid:CHART_PERIOD_NAV-->
+        <div data-page-node-id="3Sb0lPiJ11kPo13uzMxu2y" class="period-nav">
+          <button data-page-node-id="daS4VIwB0gXGN3QjY914Ko" aria-label="上一个周期" class="period-arrow" id="chartPrev"><!--pnid:CFvUQMHwqzYBkUThx9TC94-->‹</button>
+          <span data-page-node-id="qfXJCwT2jd7n4xeL2nRIjV" class="period-label" id="chartPeriodLabel"><!--pnid:prbw0OM22e1Fh8DIRxI8bs-->本月</span>
+          <button data-page-node-id="N7OYUzBaqERsce7t2PbHsQ" aria-label="下一个周期" class="period-arrow" id="chartNext"><!--pnid:zbvaQezobVvM05TBakaYpk-->›</button>
+        </div>
+        <div data-page-node-id="4RiuvqGHOPrIwHrutVh6Vt" class="chart-content" id="chartContent"></div>
+      </div>
+
+      <!--pnid:Z6bhaHigxr0ke9w7s0MA40--><!--pnid:DISCOVER_PANEL--><!--pnid:NA85QIlWNd36maXywfgX0m--><!-- 发现 -->
+      <div data-page-node-id="ApAdAUmkW6kVPodQlacMq5" class="panel hidden" id="discoverPanel">
+        <div data-page-node-id="CzdXXsg9SeJzbOPrvk8SOY" class="discover-hero">
+          <div data-page-node-id="fl44dn5Gn5Mz3BfD3G50co" class="discover-hero-deco deco-1"></div>
+          <div data-page-node-id="TAJhQR7HHUODjqC7ffaQSb" class="discover-hero-deco deco-2"></div>
+          <div data-page-node-id="NngkAWPsbPBzPwN7TajQfY" class="discover-hero-main">
+            <span data-page-node-id="ttcbcR7riYTYiHlvVUTzjC" class="discover-hero-badge"><!--pnid:RoeNfrAAKuwLKgLLkPyPpj-->发现</span>
+            <div data-page-node-id="RZJ8BpYXPLfdJiQVUebSkT" class="discover-hero-title"><!--pnid:iIsyiTXfnw61xVUeW6gTRE-->读懂你的每一笔</div>
+            <div data-page-node-id="XqsfpOm7OteML33ZrPDyuk" class="discover-hero-sub"><!--pnid:nZiZpMChF14G1e2qnGqdWw-->用数据洞察消费习惯，让理财更简单</div>
+          </div>
+          <div data-page-node-id="J7EdcBLnsuEMotBhj7LQOd" class="discover-hero-icon"><!--pnid:vJcyziuKApvephVuWqeaVl-->✨</div>
+        </div>
+
+        <div data-page-node-id="ahGmc5DDUUbClPFmmRs1fs" class="discover-section-head">
+          <span data-page-node-id="g585H3kyxQTJbcn45AbYiJ" class="discover-section-icon"><!--pnid:9ALrmhDUZp9B65Hryqbev2-->📊</span>
+          <span data-page-node-id="EHO7ztn7aq6rSufji3Tzlf" class="discover-section-title"><!--pnid:ifrl2T0CZpczqnWeGaJONi-->本月消费画像</span>
+        </div>
+        <div data-page-node-id="Q1W0yCaPMQORfNvRwdBI7G" class="insight-grid" id="insightGrid"></div>
+
+        <div data-page-node-id="7zvTENhqDVXqfvBC4MieAq" class="discover-section-head">
+          <span data-page-node-id="5FpcUehsGCfuPy5eCHsO3u" class="discover-section-icon"><!--pnid:BXGDSkBnDBO30CR9yXRA7z-->💡</span>
+          <span data-page-node-id="y61ux9lzor8RaXXGDJDN4C" class="discover-section-title"><!--pnid:htAGTjBbaxKoIoHqdHdNIl-->记账课堂</span>
+          <span data-page-node-id="yGknnonPoEgvt7YMTCZWOj" class="discover-section-note"><!--pnid:6meZYdz94EU7Tx2giTYVMi-->每天一点理财小知识</span>
+        </div>
+        <div data-page-node-id="gEJYx8dtuurPuiMim86i6k" class="tips-list" id="tipsList"></div>
+      </div>
+
+      <!--pnid:sMXUruYQy5RIbQgqKPrDI4--><!-- 我的 -->
+      <div data-page-node-id="SiZvqdMGY06g7q1YJAvEhj" class="panel hidden" id="mePanel">
+        <div data-page-node-id="QH2p179UiEBiDcDN1GhvAb" class="profile-card">
+          <div data-page-node-id="cI8LUBUKWAZoMlO4GsKJeQ" class="avatar" id="avatar"><!--pnid:w6velQq90ZJlwagWuSYgLO-->D</div>
+          <div data-page-node-id="GLhSpFU74QAp8pES4H5WFh" class="profile-info">
+            <div data-page-node-id="vIeDk9lHbWVtNVY8afhhQH" class="profile-name" id="profileName"><!--pnid:6hrBJDltr7yEb0Sou5hCNe-->本地用户</div>
+            <div data-page-node-id="7IT8QOc71klW6guZVNS5Ku" class="profile-desc" id="profileDesc"><!--pnid:gZpWop5SXAvGfSZ21mAQFy-->账单保存在此设备</div>
+          </div>
+          <span data-page-node-id="0dGqZvzTjlmjYYgqVZr01H" class="profile-badge" id="profileBadge"><!--pnid:gkAg4kuiUs2jtaLrWICgwO-->LOCAL</span>
+        </div>
+        <!--pnid:15fgigilwpZR64CIvIF0eB--><!--pnid:ACCOUNT_CARD-->
+        <div data-page-node-id="AcCoUnTcArD0000000001" class="account-card hidden" id="accountCard">
+          <div data-page-node-id="AcCoUnTcArD0000000002" class="account-row"><span data-page-node-id="AcCoUnTcArD0000000003"><!--pnid:xFpzyP0cDVb5XoJgx1jAXZ--><!--pnid:ACCOUNT_ID_LABEL--><!--pnid:nyjiX5B0y2rsI5Z5cElY4B-->账号 ID</span><b data-page-node-id="AcCoUnTcArD0000000004" id="accountId"><!--pnid:u1yqBJe9wsWk87Bxj5PFzf--><!--pnid:ACCOUNT_ID_VAL--><!--pnid:wg2AKrTUhlhV1FEj8nCfU0-->—</b></div>
+          <div data-page-node-id="AcCoUnTcArD0000000005" class="account-row"><span data-page-node-id="AcCoUnTcArD0000000006"><!--pnid:c9Lhu4p6IAgMPRj8LVAwrU--><!--pnid:ACCOUNT_PHONE_LABEL--><!--pnid:jIOaaftEKQ4L8Fx5C5C7ok-->绑定手机</span><b data-page-node-id="AcCoUnTcArD0000000007" id="accountPhone"><!--pnid:RXbAgCbuIrAHW1KujD9aFP--><!--pnid:ACCOUNT_PHONE_VAL--><!--pnid:BrJhh17V5kejEY2HDoHgcq-->—</b></div>
+        </div>
+        <div data-page-node-id="2NBNeHohT7gSUBO09WTVau" class="networth-card">
+          <div data-page-node-id="1k5xEzNt60geGtCvKVFmAD" class="networth-head">
+            <span data-page-node-id="iRSRF2QItZVw3kwVUs5I8E" class="networth-label"><!--pnid:sXL5OphzmMYVpfwfrQax4w-->个人净资产</span>
+            <span data-page-node-id="QJUBjoaVtsA6OAHsGvdbuM" class="networth-hint" id="netWorthHint"><!--pnid:VRCyoCiV2ROtF9o2Vkwula-->账单结余 + 手动资产</span>
+          </div>
+          <div data-page-node-id="TS1BN3wumTxu6lQzYySOOi" class="networth-value" id="netWorthValue"><!--pnid:sZwLLlF6hIHbJGVH8eY6qY-->¥ 0.00</div>
+          <div data-page-node-id="aDTCBf5O2Lng8dxhAKIJ1t" class="networth-breakdown">
+            <div data-page-node-id="Ux5X7wOis7mVewGv1wHtnX" class="networth-col"><span data-page-node-id="yPkLOWpN9FwmKHD9JtDqQY"><!--pnid:VA73i9loOVFZJlqhpMps5B-->累计收入</span><b data-page-node-id="peXO0Was4N89WdL5ukPRWv" id="totalIncome"><!--pnid:ns84eAHEavZVIL3fdW7zxr-->¥ 0.00</b></div>
+            <div data-page-node-id="l3GE5hX8ZIFD4ZEA3eGpCR" class="networth-divider"></div>
+            <div data-page-node-id="1OcVDNsBVASiPwcQA6f01a" class="networth-col"><span data-page-node-id="Lf8SRehofePHkBn2ToR10u"><!--pnid:APkXGAzLJ4ejV5gBAHDcdQ-->累计支出</span><b data-page-node-id="74JyOybyBY7sz1aIuVFU1c" id="totalExpense"><!--pnid:CF2QSYt0uV79GFVNAvSPKP-->¥ 0.00</b></div>
+          </div>
+        </div>
+        <div data-page-node-id="ZMeXhjLcf4MNoeqISBckRZ" class="asset-card">
+          <div data-page-node-id="MnvjJHbY6tqYN6PYHdQzPO" class="asset-card-head">
+            <span data-page-node-id="W221R1UNS2JzTkPUqj1Spc" class="breakdown-title"><!--pnid:Zsp1uwPege5IHnwpY8ZRy1-->资产构成</span>
+            <button data-page-node-id="pD0QZabqEm4102VL6Adl8v" class="asset-add" id="assetAddBtn" type="button"><!--pnid:TXdoUApUskFcujxNncIKQu-->＋ 添加</button>
+          </div>
+          <div data-page-node-id="wg5fQ3JoG3BfdH29IhHCy9" class="asset-list" id="assetList"></div>
+        </div>
+        <div data-page-node-id="zddcNlYBiHJ7kuyRDxhwKb" class="payment-breakdown" id="paymentBreakdown"></div>
+        <div data-page-node-id="emxhYX9OdMZLyMKcD8hkKY" class="me-stats">
+          <div data-page-node-id="1k1Z1G82qAn0UQXSioUBJO" class="me-stat"><b data-page-node-id="aKX2glondgYbZBl01WCkN0" id="totalCount"><!--pnid:4ONg6Gsq4knD5nMegC4nAl-->0</b><span data-page-node-id="6WtJDIySmYXijKIproM1Cv"><!--pnid:eb1T2P9poRAoWJqwdOUMM8-->累计账单</span></div>
+          <div data-page-node-id="vsFVwljNkNDZMicGfTvfGq" class="me-stat"><b data-page-node-id="k4XWRFvYIISzS2uwntDpQj" id="thisMonthCount"><!--pnid:lSStTLPhE18s1JZCyV5gt0-->0</b><span data-page-node-id="4J2x9Sx7IIj5TC2mlUPf23"><!--pnid:WfEyz0nBgxYGDMvt7vCpAQ-->本月账单</span></div>
+        </div>
+        <div data-page-node-id="djrRgCQAfCF56ae4WSJatR" class="wx-account-card" id="wxAccountCard">
+          <div data-page-node-id="O59XdojMJvxaqMyPWhCMno" class="wx-account-head">
+            <span data-page-node-id="o2uImEuLRQuoSkqyPeoQPT" class="wx-account-icon"><!--pnid:So6gAK1UFCSiyrKKhTS6Vk-->💬</span>
+            <span data-page-node-id="UbmUMUJPOSkdfdHaqGSqGa" class="wx-account-title"><!--pnid:drghenZfvb2PrGE8Z6E2au-->微信账单同步</span>
+            <span data-page-node-id="3kZu5oN3SiN8qww24F70wz" class="wx-account-status" id="wxBindStatus"><!--pnid:2PS1ihWgevpdTAo2LpFkfQ-->未绑定</span>
+          </div>
+          <p data-page-node-id="W6KHmzzAiQ5URadL8E25DU" class="wx-account-tip"><!--pnid:jRjaISh0nfWajpyFGpdeYM-->微信不开放余额接口，请在微信 App 导出账单 CSV 后导入，自动记账并更新微信余额。</p>
+          <div data-page-node-id="OSVREslS0PQdoBs0Q5IoxV" class="wx-account-actions">
+            <button data-page-node-id="W5eFGKJIDwT1JUikReBUch" class="wx-small-btn" id="wxBindBtn" type="button"><!--pnid:GgR84gMZhzTmOU99rNM5Dt-->标记已绑定</button>
+            <button data-page-node-id="tRnPdiFZ4dod5nNcl1YcqM" class="wx-small-btn primary" id="wxImportBtn" type="button"><!--pnid:fIpf088dy1iy63fYJvc9vM-->导入微信账单</button>
+          </div>
+        </div>
+        <div data-page-node-id="AutoBridgeCard00000001" class="auto-bridge-card" id="autoBridgeCard">
+          <div data-page-node-id="AutoBridgeCard00000002" class="auto-bridge-head">
+            <span data-page-node-id="AutoBridgeCard00000003" class="auto-bridge-icon"><!--pnid:UDWGWerqqyrkSbTpRxtjim-->⚡</span>
+            <span data-page-node-id="AutoBridgeCard00000004" class="auto-bridge-title"><!--pnid:6k12oSDuMVgiaAGhzDh2Or-->支付自动记账</span>
+            <span data-page-node-id="AutoBridgeCard00000005" class="auto-bridge-status" id="autoBridgeStatus"><!--pnid:dGjHIwO8UatjvNdHIuBxPF-->未开启</span>
+          </div>
+          <p data-page-node-id="AutoBridgeCard00000006" class="auto-bridge-tip"><!--pnid:CfbfHhSh6vqKKPx4tuy6mJ-->收到支付通知时，手机自动化打开专属链接即可自动记一笔，无需再手动点闪记。需要云同步请先登录。</p>
+          <div data-page-node-id="AutoBridgeCard00000007" class="auto-bridge-token" id="autoBridgeToken"><!--pnid:DrGNvIMAAOn7T1KEYbMdew-->尚未生成令牌</div>
+          <div data-page-node-id="AutoBridgeCard00000008" class="auto-bridge-actions">
+            <button data-page-node-id="AutoBridgeCard00000009" class="wx-small-btn" id="autoBridgeGenBtn" type="button"><!--pnid:gmyRX6WwDxt7RxJnfwlgiK-->生成令牌</button>
+            <button data-page-node-id="AutoBridgeCard00000010" class="wx-small-btn primary" disabled id="autoBridgeCopyBtn" type="button"><!--pnid:8JffKGp2UWEMQZ2T6SYTX3-->复制配置链接</button>
+            <button data-page-node-id="AutoBridgeCard00000011" class="wx-small-btn" id="autoBridgeHelpBtn" type="button"><!--pnid:NzY25Yw8XaWAKbvw12in5O-->设置教程</button>
+          </div>
+        </div>
+        <input data-page-node-id="iTQy1a68KwfNmQ3MFZ6qyS" accept=".csv,.txt,text/csv,text/plain" class="hidden" id="wxCsvInput" type="file">
+        <button data-page-node-id="ZneMQ0XgZl6fSq4e99JiQ1" class="logout-btn" id="manageCatsBtn"><!--pnid:wvLhs7IqU7FGo3d7PicIUx-->分类管理 · 自定义图标</button>
+        <button data-page-node-id="7y4HkjV5cLMi3JmD8tFsFK" class="logout-btn" id="feedbackBtn" type="button"><!--pnid:VFhxstRA4rATEsqjIBHqgV--><!--pnid:FEEDBACK_BTN--><!--pnid:orM9GDNOU13MPLD2jcYG2m-->意见反馈</button>
+        <button data-page-node-id="ZKYFqhrUynr2pSUnuklH8k" class="logout-btn" id="cloudBtn"><!--pnid:fZvNG7DHoSggs1GbPowKZ0-->登录 / 注册 · 开启云同步</button>
+        <button data-page-node-id="sSgCCnaL0pC8fc6ASTggFt" class="logout-btn hidden" id="logoutBtn"><!--pnid:Im4xYutlAlbq1KVvu3G2Qm-->退出登录</button>
+        <p data-page-node-id="0LBonig1sYcJ6NE02i1CCA" class="version"><!--pnid:vdw36dgPnSFoniMrFpQO3Q-->DeepFinance v2.0 · 洞察你的财务全景</p>
+      </div>
+    </main>
+
+    <!--pnid:5JGWy6j1GIVomL1x8tDrrg--><!-- bottom nav -->
+    <nav data-page-node-id="HhH2sr11Ult1B3MCqTzYMR" class="bottom-nav">
+      <button data-page-node-id="f0zQWgY8z0HKsY98VJ8Kzm" class="nav-item active" data-panel="list">
+        <span data-page-node-id="meSclT5fTRGQ9192dqAY7Y" class="nav-icon">
+          <svg data-page-node-id="w1zzfPCyLMvrEDHUvQ70v8" height="22" viewBox="0 0 24 24" width="22"><path data-page-node-id="RKXyvQL73RQh1lstMnWx2U" d="M4 6 H20 M4 12 H20 M4 18 H14" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"/></svg>
+        </span><span data-page-node-id="NxXkooZmWUmWSDAiRpwo49"><!--pnid:uRkZtpe5CwrOAiIG99gjyh-->明细</span>
+      </button>
+      <button data-page-node-id="fjJuOGYK2BaZOiVI48XLOM" class="nav-item" data-panel="chart">
+        <span data-page-node-id="ANE5Brba8Va7YEyebmZttU" class="nav-icon">
+          <svg data-page-node-id="Yg8MBuS79CmQJ3XiuEDyun" height="22" viewBox="0 0 24 24" width="22"><path data-page-node-id="RJy0jsWnE2zo5pUagI8UX7" d="M5 19 V11 M12 19 V5 M19 19 V14" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.2"/></svg>
+        </span><span data-page-node-id="ntSQK57x7L88U7L7QBIezB"><!--pnid:vT02U97e0KsJYgPh2PwKCC-->图表</span>
+      </button>
+      <button data-page-node-id="jChOVGIJlCj05NpvxqyTDK" aria-label="记一笔" class="nav-add" id="addBtn">
+        <span data-page-node-id="qaB0Sb6HdR9DL5y4EJGhUr"><!--pnid:VWk37vpM1u2RWw7wIXX2an-->+</span>
+      </button>
+      <button data-page-node-id="olwWnV9Ncmne5QL5qi98JW" class="nav-item" data-panel="discover">
+        <span data-page-node-id="0y4yvpMS2VSTVT991uqV7c" class="nav-icon">
+          <svg data-page-node-id="3KHzWGKEcQnvZZdCEngMwM" height="22" viewBox="0 0 24 24" width="22"><circle data-page-node-id="zE9YjsAkgtXzvdnwFnhYmR" cx="12" cy="12" fill="none" r="9" stroke="currentColor" stroke-width="2"/><path data-page-node-id="sidzmUFhtZ7Z4cHEk2wcWV" d="M15.5 8.5 L13.5 13.5 L8.5 15.5 L10.5 10.5 Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.8"/><circle data-page-node-id="sTNmzyAE82ILmSKgBnTEJr" cx="12" cy="12" fill="currentColor" r="1"/></svg>
+        </span><span data-page-node-id="RKC0JH3wSTh3ZtAqrLr5oi"><!--pnid:wbFylU4kQNdkFH7POAvUkV-->发现</span>
+      </button>
+      <button data-page-node-id="MumImYbOS6HsoWnojp6tJV" class="nav-item" data-panel="me">
+        <span data-page-node-id="dM4c1PDU7pqzWvtYNfTFRB" class="nav-icon">
+          <svg data-page-node-id="1jlcxFf6WRJP5ityZto9R3" height="22" viewBox="0 0 24 24" width="22"><circle data-page-node-id="AyDlDAcPWH9d8wIvf2qRvh" cx="12" cy="8" fill="none" r="3.5" stroke="currentColor" stroke-width="2"/><path data-page-node-id="AaC3Ml9Apjv4pcdlavnBoS" d="M5 20 C5 15.5 8.5 13 12 13 C15.5 13 19 15.5 19 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"/></svg>
+        </span><span data-page-node-id="7icKVeoQnNS81cIb5cibGk"><!--pnid:2Jq1sUdhp9evXW0ie74A6b-->我的</span>
+      </button>
+    </nav>
+  </section>
+
+  <!--pnid:a0wn0bYimt61OQXcnzBZB1--><!-- ============ ADD / EDIT SHEET ============ -->
+  <div data-page-node-id="U7isJNAnriKZmoQzcWVUq2" class="sheet-overlay hidden" id="sheetOverlay">
+    <div data-page-node-id="9agjxQUjDzjlToYi6N81TW" class="sheet">
+      <div data-page-node-id="ptdZyrhfnq5cix6fGnAZZR" class="sheet-grabber"></div>
+      <div data-page-node-id="76wzZAJI91Vh0jrjaSQJ65" class="sheet-header">
+        <button data-page-node-id="XaSeYnkize5eVuJLJf5Iev" class="sheet-close" id="sheetClose"><!--pnid:nyTwbZ9ARkwFcysNdudmcg-->✕</button>
+        <div data-page-node-id="yu67niEAMCdhqqNgPqgiQu" class="type-switch">
+          <button data-page-node-id="O3DCGhzUqhQRE2gyJZwvE6" class="type-tab active" data-type="expense" id="tabExpense"><!--pnid:dPd4DABmTAjlRSR7n9K4pb-->支出</button>
+          <button data-page-node-id="O7bQiKxR6qZOwFBMeUWOYa" class="type-tab" data-type="income" id="tabIncome"><!--pnid:kZfOzRvS4mylC3O9RloB7x-->收入</button>
+        </div>
+        <button data-page-node-id="qoIJyDVhHiXVkH17y8l6rq" class="sheet-save" id="sheetSave"><!--pnid:H63P4jz1H9GL0FaDF59jbU-->保存</button>
+      </div>
+
+      <div data-page-node-id="2X83wCEIF8ScBOS2prWCPI" class="amount-input-wrap">
+        <span data-page-node-id="ZFTfcxkL4qHwOfBN1rggTI" class="currency"><!--pnid:rXhrVceg2jRY6CL1BAomPd-->¥</span>
+        <input data-page-node-id="Hyi1hy6bI9Vvfru5X5Mtuq" class="amount-input" id="amountInput" inputmode="decimal" min="0" placeholder="0.00" step="0.01" type="number">
+      </div>
+
+      <div data-page-node-id="AQau1zHcHxUPXtjqDyT6QQ" class="category-section">
+        <div data-page-node-id="XsVKpoFyiPNbHXXg6TD9RZ" class="category-grid" id="categoryGrid"></div>
+      </div>
+
+      <div data-page-node-id="tWfXSkHUnatrVR8nyMKLwW" class="sheet-fields">
+        <label data-page-node-id="9sGKQ0h3to5c0bZfhjYmYK" class="field-row">
+          <span data-page-node-id="PD60DbG9HZqdjDgWS1TGtZ" class="field-label"><!--pnid:tYiqr3s0CaX5lHEk5L0CR2-->日期</span>
+          <input data-page-node-id="Iw1lgybopWBBOLh8ho1aWn" class="field-input" id="dateInput" type="date">
+        </label>
+        <div data-page-node-id="XIAVLEvdUdwClaIB7ycP7h" class="field-row" id="paymentRow">
+          <span data-page-node-id="X0bVQoE515oDiVuZUXuGQo" class="field-label" id="paymentLabel"><!--pnid:JTYnkBYNx5jZodDRVscqGC-->支付方式</span>
+          <div data-page-node-id="jkJWKC6PR7jh2vgHuXvRrh" class="payment-picker" id="paymentPicker"></div>
+        </div>
+        <label data-page-node-id="huhWS17Z7qsS7XX5Sul83P" class="field-row">
+          <span data-page-node-id="ysmO9zVW4395Ld6JzaitdE" class="field-label"><!--pnid:xlp69iWwVC5DQwGSkczw0b-->备注</span>
+          <input data-page-node-id="J0dmQHYHOuR7B9xAzpaEA7" class="field-input" id="noteInput" maxlength="40" placeholder="选填，写点什么…" type="text">
+        </label>
+        <div data-page-node-id="yjgLECJuR6zXLK18EzkyZl" class="note-history hidden" id="noteHistory"></div>
+      </div>
+
+      <button data-page-node-id="36NcFPEaAe4pdKmVtPt3Ci" class="delete-btn hidden" id="deleteBtn"><!--pnid:SQOVjIkeZHF35WWStrPp8P-->删除这笔账单</button>
+    </div>
+  </div>
+
+  <!--pnid:Y8FV2bWo6b3H5WwIhMrPOE--><!-- ============ CATEGORY EDITOR ============ -->
+  <div data-page-node-id="cHwsm3Kf2DQBMVrLXAmZxu" class="sheet-overlay hidden" id="catEditorOverlay">
+    <div data-page-node-id="FGhauRVMxprMcUASKjcHAm" class="sheet cat-editor-sheet">
+      <div data-page-node-id="ZesfzHCVmb7QMM0GHPBSkH" class="sheet-grabber"></div>
+      <div data-page-node-id="5tYtIZQ2kvP5nLUsB1pmmM" class="sheet-header">
+        <button data-page-node-id="sS8oV52QlyDWr5UtLASkvs" class="sheet-close" id="catEditorClose" type="button"><!--pnid:baJleOrzZZZVATx440d7tP-->✕</button>
+        <div data-page-node-id="eeigbpWWeiyVgGlIOCz41l" class="sheet-title" id="catEditorTitle"><!--pnid:EFwgpPPv93SRKBUocyWdzg-->添加支出分类</div>
+        <button data-page-node-id="r1wpsm2RASVs2D6JSXOiWz" class="sheet-save" id="catEditorSave" type="button"><!--pnid:Aj1wcRpnKhwJH2AOIbBHuP-->添加</button>
+      </div>
+      <label data-page-node-id="kF6Lv77tAJDT9UdvJFDcig" class="field-row cat-name-row">
+        <span data-page-node-id="3dv3AvNWwHNpN0Gh4RIhB1" class="field-label"><!--pnid:0ASdUtj5QgcxltoFMXRd0s-->名称</span>
+        <input data-page-node-id="AHkoCte6duO0ygENhmNOfh" class="field-input" id="catNameInput" maxlength="8" placeholder="如：咖啡" type="text">
+      </label>
+      <div data-page-node-id="Azsg0cyxjwUH211kUseqnx" class="picker-label"><!--pnid:jYVF1jlUYXGitigaTwNVE3-->选择图标</div>
+      <div data-page-node-id="Iwh9T1vUgojMksAPr8Vq0B" class="icon-picker" id="iconPicker"></div>
+      <button data-page-node-id="DFALBUM0000000000001" class="album-icon-btn" id="albumIconBtn" type="button"><!--pnid:wPo69fKEr7poV1Yzu4dTKi-->🖼️ 从相册选择图标</button>
+      <input data-page-node-id="ZNHGxCnzuEiK1raKU5jJZ1" accept="image/*" class="hidden-file-input" id="albumIconInput" type="file">
+      <div data-page-node-id="nb9GVyWnSOj2zKufOjiElE" class="picker-label"><!--pnid:kovyttyaHdsNgskDzIdgFL-->选择颜色</div>
+      <div data-page-node-id="jFutWxl3HBfLwPVGBU0MnR" class="color-picker" id="colorPicker"></div>
+    </div>
+  </div>
+
+  <!--pnid:OMzZkeLKTCUNwJcKAJyWVu--><!-- ============ CATEGORY MANAGER ============ -->
+  <div data-page-node-id="igJA7lvhlUak84eUbtiV7t" class="sheet-overlay hidden" id="catManageOverlay">
+    <div data-page-node-id="RfiIeBNu59bIqapfcwfwPk" class="sheet">
+      <div data-page-node-id="kjs3xSRwQEftAbIS5JBQGN" class="sheet-grabber"></div>
+      <div data-page-node-id="1PkrIFbbxT2ftNLEOxCIze" class="sheet-header">
+        <button data-page-node-id="WnJqdKm4dBGaSnw4eCgqo3" class="sheet-close" id="catManageClose" type="button"><!--pnid:Cy2CiBALC1Ju6rXX64OyxX-->✕</button>
+        <div data-page-node-id="D27CXYVMhgVxzgP0D9meb5" class="sheet-title"><!--pnid:xLMZ7Ga9ol2KNB3hXUzuRT-->分类管理</div>
+        <button data-page-node-id="Jc14YI6oQCoVgx3T03dfti" class="sheet-save" id="catManageDone" type="button"><!--pnid:TLvSo91K8hMkno40Dz7xyU-->完成</button>
+      </div>
+      <div data-page-node-id="C4LQeQqeVYubqThrFLymX6" class="type-switch manage-switch">
+        <button data-page-node-id="mjmOEGtqLHcL42JJs8zjTa" class="type-tab active" data-type="expense" id="manageTabExpense" type="button"><!--pnid:76C4xvcauDkMZN6tyLmOE1-->支出</button>
+        <button data-page-node-id="wznENv2JX8h2Iy4fqhmQu6" class="type-tab" data-type="income" id="manageTabIncome" type="button"><!--pnid:uWSSziJAXzgd0Vl7gptNaA-->收入</button>
+      </div>
+      <button data-page-node-id="hQMqwrZEHoq5NH19MS22Fa" class="manage-add" id="manageAddBtn" type="button"><!--pnid:rUTBuioKWpmMLgSA6NF1xl-->＋ 添加分类</button>
+      <div data-page-node-id="8moFIKjXcIxts5cXvURmWs" class="manage-list" id="manageList"></div>
+    </div>
+  </div>
+
+  <!--pnid:zw18MsjaeeSIy5ZzFlAyTN--><!-- ============ ASSET EDITOR ============ -->
+  <div data-page-node-id="zXvhhlI6HuiB0AdQ4qjKUE" class="sheet-overlay hidden" id="assetOverlay">
+    <div data-page-node-id="gOtgWI3vzxhYXOn1uU82Sy" class="sheet">
+      <div data-page-node-id="9FMcPHjPvET3pSt1invooC" class="sheet-grabber"></div>
+      <div data-page-node-id="JIiRAE5HZLYvw4htcxMQUp" class="sheet-header">
+        <button data-page-node-id="a02I08gL05F0tSqT0NPAKo" class="sheet-close" id="assetClose" type="button"><!--pnid:uFPGyrgH0WiPFYJGgQCXF0-->✕</button>
+        <div data-page-node-id="uVYMj9hfcSf2vG1oWaCl26" class="sheet-title" id="assetTitle"><!--pnid:jP2AdCueQNLRV1JfI7PTO1-->添加资产</div>
+        <button data-page-node-id="c5uNGgeC9HFaVQBNwAEvSx" class="sheet-save" id="assetSave" type="button"><!--pnid:3QyCnaJj3GXib4ULInpLpK-->保存</button>
+      </div>
+      <label data-page-node-id="SHv99pMCBiVaamH1ndIX54" class="field-row">
+        <span data-page-node-id="efm5iLW8se23NpOrFHXMfT" class="field-label"><!--pnid:O0Adj8Ghxp7rjOllWIkpU4-->名称</span>
+        <input data-page-node-id="cYjEJ2CbNrVxTwU7SAkKbP" class="field-input" id="assetNameInput" maxlength="10" placeholder="如：微信零钱" type="text">
+      </label>
+      <label data-page-node-id="oGSyv2YJoHWxacDNmAKQS0" class="field-row">
+        <span data-page-node-id="5PcdQ5Os8wpmGWbIAjGQV9" class="field-label"><!--pnid:0jTvFpClyRMLHrFxba9Nh0-->金额</span>
+        <input data-page-node-id="HCeMMJzHqwak12LrDil7fc" class="field-input" id="assetAmountInput" inputmode="decimal" placeholder="可为负数表示负债" step="0.01" type="number">
+      </label>
+      <div data-page-node-id="2n28emzBK15sLFy0gZuhgP" class="picker-label"><!--pnid:gzf4QXvIsgYF3Ka8qWCj7L-->选择图标</div>
+      <div data-page-node-id="rchD4Wr4u4XJwEDcGiXaGn" class="icon-picker" id="assetIconPicker"></div>
+      <div data-page-node-id="lH5GSEqwGh7Mqemv8E5c2m" class="picker-label"><!--pnid:dAKWGuYNxBLWwQ3gr7sc5G-->选择颜色</div>
+      <div data-page-node-id="yTcbvktJ6qXe1AxW4gpmMI" class="color-picker" id="assetColorPicker"></div>
+      <button data-page-node-id="cfN85gDWfCD82ZNX8vxIhT" class="delete-btn hidden" id="assetDelete" type="button"><!--pnid:Qrw5rXtJDcpMQR6J0pflo5-->删除这项资产</button>
+    </div>
+  </div>
+
+  <!--pnid:QEt5NikM4L0dz6CvFcoCTt--><!--pnid:BUDGET_OVERLAY-->
+  <div data-page-node-id="DqP2wCHZc10Inn7qjbfPwh" class="sheet-overlay hidden" id="budgetOverlay">
+    <div data-page-node-id="jYHNeqHXG5vocZ8r6N29Bt" class="sheet">
+      <div data-page-node-id="8undwdgIdxhbtWllVCUfrM" class="sheet-grabber"></div>
+      <div data-page-node-id="VoSKNZKEyHMGiVq1ALcUys" class="sheet-header">
+        <button data-page-node-id="IGSFCrb7oOmN4qpv7R1uTO" class="sheet-close" id="budgetClose" type="button"><!--pnid:Wl7AuyVBMtqpbzA7gSAyjO-->✕</button>
+        <div data-page-node-id="EVJMDnYFMNb2pcaQ2JNeuk" class="sheet-title"><!--pnid:xlmAHOVAkbh8je7gybs9lX-->月度预算</div>
+        <button data-page-node-id="WsbLyMmfQkZfW5465KrFDQ" class="sheet-save" id="budgetSave" type="button"><!--pnid:dds4XskQPd6zjVOyk8vo6T-->保存</button>
+      </div>
+      <label data-page-node-id="jVzYG3uj37CS7DiAsAmwDw" class="field-row">
+        <span data-page-node-id="PS9xgiOvTKDEdIUTt15uBH" class="field-label"><!--pnid:DwB3s55hYVMuadAMTaRGiv-->每月预算</span>
+        <input data-page-node-id="gMn46SNCLQlZPBQpW6vUuj" class="field-input" id="budgetInput" inputmode="decimal" placeholder="如：3000" step="0.01" type="number">
+      </label>
+      <div data-page-node-id="o0T8dl4wOQApF8ffFhviUy" class="budget-tip" id="budgetTip"><!--pnid:DOKFRjeqPNzrjOlaEIu6on-->设置后可在明细首页查看本月预算使用进度。留空或填 0 表示取消预算。</div>
+      <button data-page-node-id="sNY8yXoEDh77RXoTenUEGY" class="delete-btn hidden" id="budgetClear" type="button"><!--pnid:VToTWjcd4dGN3jr0LyipWR-->取消预算</button>
+    </div>
+  </div>
+
+  <!--pnid:SBx4DLstbKS8gnPCmAQtZe--><!--pnid:AUTH_OVERLAY-->
+  <div data-page-node-id="AuThOvErLaY0000000001" class="sheet-overlay hidden" id="authOverlay">
+    <div data-page-node-id="AuThOvErLaY0000000002" class="sheet auth-sheet">
+      <div data-page-node-id="AuThOvErLaY0000000003" class="sheet-grabber"></div>
+      <div data-page-node-id="AuThOvErLaY0000000004" class="sheet-header">
+        <button data-page-node-id="AuThOvErLaY0000000005" class="sheet-close" id="authClose" type="button"><!--pnid:CZJWeUDkhA0VlXzRV58H7K--><!--pnid:AUTH_CLOSE--><!--pnid:GiHBuWj4V1aq9Uf7fObFZr-->✕</button>
+        <div data-page-node-id="AuThOvErLaY0000000006" class="sheet-title" id="authTitle"><!--pnid:xmsw3rrfOz5oLFh7Ze88Yt--><!--pnid:AUTH_TITLE--><!--pnid:kOUn7SGatS71DxRHOFBgVR-->登录 / 注册</div>
+        <span data-page-node-id="AuThOvErLaY0000000007" class="sheet-header-spacer"></span>
+      </div>
+      <div data-page-node-id="AuThOvErLaY0000000008" class="auth-tabs" id="authTabs">
+        <button data-page-node-id="AuThOvErLaY0000000009" class="auth-tab active" data-mode="login" type="button"><!--pnid:ArWbfrcNMl4wWQSErsYJmJ--><!--pnid:AUTH_TAB_LOGIN--><!--pnid:xdOVUJo9kgmNQeQc9bUzsE-->登录</button>
+        <button data-page-node-id="AuThOvErLaY0000000010" class="auth-tab" data-mode="register" type="button"><!--pnid:vixiHgU60P4XKRw4Ob1M74--><!--pnid:AUTH_TAB_REG--><!--pnid:2Wwjh0thJzefgbc6GDfwga-->注册</button>
+      </div>
+      <label data-page-node-id="AuThOvErLaY0000000011" class="field-row">
+        <span data-page-node-id="AuThOvErLaY0000000012" class="field-label"><!--pnid:3ry6wDBvfnYFnNr4ai6gjS--><!--pnid:AUTH_PHONE_LABEL--><!--pnid:kLsxu8ifbXH1rGQCuKUK7x-->手机号</span>
+        <input data-page-node-id="AuThOvErLaY0000000013" class="field-input" id="authPhone" inputmode="numeric" maxlength="11" placeholder="11 位手机号，用于登录注册" type="tel">
+      </label>
+      <div data-page-node-id="AuThOvErLaY0000000014" class="auth-code-row hidden" id="authCodeRow">
+        <label data-page-node-id="AuThOvErLaY0000000015" class="field-row">
+          <span data-page-node-id="AuThOvErLaY0000000016" class="field-label"><!--pnid:Qihpu6i1fYdGsAc2P4VyrV--><!--pnid:AUTH_CODE_LABEL--><!--pnid:PrMUufkJcl8PB139iZJ0Bi-->验证码</span>
+          <input data-page-node-id="AuThOvErLaY0000000017" class="field-input" id="authCode" inputmode="numeric" maxlength="6" placeholder="短信验证码" type="text">
+        </label>
+        <button data-page-node-id="AuThOvErLaY0000000018" class="auth-code-btn" id="authSendCode" type="button"><!--pnid:PG6gI30mCDuSKPY1wYbphb--><!--pnid:AUTH_SEND_CODE--><!--pnid:P1nNCfTxK4Z3uXvy96AaWI-->获取验证码</button>
+      </div>
+      <label data-page-node-id="AuThOvErLaY0000000019" class="field-row" id="authPwdRow">
+        <span data-page-node-id="AuThOvErLaY0000000020" class="field-label"><!--pnid:8APzpIek64hVARqcTxcOFH--><!--pnid:AUTH_PWD_LABEL--><!--pnid:agS4UIpckTuZvWFOIdH63Z-->密码</span>
+        <input data-page-node-id="AuThOvErLaY0000000021" class="field-input" id="authPwd" placeholder="至少 6 位" type="password">
+      </label>
+      <label data-page-node-id="AuThOvErLaY0000000022" class="field-row hidden" id="authPwd2Row">
+        <span data-page-node-id="AuThOvErLaY0000000023" class="field-label"><!--pnid:MMaI8HJLknvwavSDFA1HYN--><!--pnid:AUTH_PWD2_LABEL--><!--pnid:de0r0HXA4pFgDGcR2zmLkv-->确认密码</span>
+        <input data-page-node-id="AuThOvErLaY0000000024" class="field-input" id="authPwd2" placeholder="再次输入密码" type="password">
+      </label>
+      <div data-page-node-id="AuThOvErLaY0000000025" class="auth-switch-row" id="authSwitchRow">
+        <button data-page-node-id="AuThOvErLaY0000000026" class="auth-switch active" data-login="password" type="button"><!--pnid:DUkTBHL2LBnfRVUyWNVF8b--><!--pnid:AUTH_SW_PWD--><!--pnid:gFFhOwR5CEwPhiejHmcQTF-->密码登录</button>
+        <button data-page-node-id="AuThOvErLaY0000000027" class="auth-switch" data-login="code" type="button"><!--pnid:N7TFX9tDDJqaaSrvrjO2qg--><!--pnid:AUTH_SW_CODE--><!--pnid:XAir2DL0vVvVgfnU7uz1Gq-->验证码登录</button>
+      </div>
+      <p data-page-node-id="AuThOvErLaY0000000028" class="auth-hint" id="authHint"><!--pnid:dgZ62csp7LHdPiwtohWbpm--><!--pnid:AUTH_HINT--><!--pnid:FF6G3MSjyYmA77iHWgYcoa-->手机号用于登录注册。注册成功后按顺序分配 5 位账号 ID。</p>
+      <button data-page-node-id="AuThOvErLaY0000000029" class="sheet-save auth-submit" id="authSubmit" type="button"><!--pnid:2WqpXCY2TEKkX44824n7Nx--><!--pnid:AUTH_SUBMIT--><!--pnid:88X6Czo96WLQqdgswqFk0g-->登录</button>
+    </div>
+  </div>
+
+  <!--pnid:ayhr7enjCN5ARZ0o3eTPt3--><!--pnid:FEEDBACK_OVERLAY--><!--pnid:4t5K8EhF34WZY2qOI1lwVW--><!-- ============ FEEDBACK ============ -->
+  <div data-page-node-id="B2EIT40eNBr1dGhr3mIBFa" class="sheet-overlay hidden" id="feedbackOverlay">
+    <div data-page-node-id="7Yl4PjCECXqtN4HkiOhd1G" class="sheet">
+      <div data-page-node-id="YSjJaXKDBMBzCfovSmaizT" class="sheet-grabber"></div>
+      <div data-page-node-id="Rg8ycz612QiLC3JVRAIqBr" class="sheet-header">
+        <button data-page-node-id="iuxbhZLWxJ61E1tKrmY8uU" class="sheet-close" id="feedbackClose" type="button"><!--pnid:NbNqDJmSdN2IDyPIlqKoRm-->✕</button>
+        <div data-page-node-id="XI8TsxuPtkcWW9kVUbbxm6" class="sheet-title"><!--pnid:qbU0NgEflpY1qZhnvEJPse-->意见反馈</div>
+        <button data-page-node-id="KW9YBUn8PNdj44YwAWfLjx" class="sheet-save" id="feedbackSubmit" type="button"><!--pnid:nCChinG82TtbvMlclcVISK-->提交</button>
+      </div>
+      <p data-page-node-id="VcQ4Mr2vkBRIeK15jX9qYq" class="feedback-tip"><!--pnid:5zFT266OjSpQXvHzTR6Tvq-->你的建议能帮我们把 DeepFinance 做得更好，欢迎随时反馈。</p>
+      <label data-page-node-id="OJxZwPK9LWW4l9YYT1dLrS" class="field-row">
+        <span data-page-node-id="LZd283ibEIzXN2mb00deRt" class="field-label"><!--pnid:5IkxIN57nVQRiuTV8w2ya7-->意见</span>
+        <textarea data-page-node-id="WK36g7q02F8ECutWxXgIrp" class="feedback-textarea" id="feedbackContent" maxlength="500" placeholder="说说你的想法或遇到的问题…"></textarea>
+      </label>
+      <label data-page-node-id="XYLU4LDU4qRFAiI7jKjxZD" class="field-row">
+        <span data-page-node-id="p7QBeMtMTlJo8WnebgHVk2" class="field-label"><!--pnid:RPv5p6ksyxCnoXHG26hYgM-->联系方式</span>
+        <input data-page-node-id="ysOctBd3axFFY9fPiOg1Mi" class="field-input" id="feedbackContact" maxlength="60" placeholder="选填，方便我们回复你" type="text">
+      </label>
+      <div data-page-node-id="SwllbBrX2pLvYkeifqa8ed" class="feedback-count" id="feedbackCount"><!--pnid:Q62SImFJXID1lz8iSujieA-->0 / 500</div>
+    </div>
+  </div>
+
+  <!--pnid:siHccUQiysPIeU6hLJfqkw--><!-- 微信账单导入预览 -->
+  <div data-page-node-id="85BGuuAEaLA2zlisZqASTZ" class="sheet-overlay hidden" id="wxImportOverlay">
+    <div data-page-node-id="70EcE1Bj95dc3xjc0vfnxR" class="sheet">
+      <div data-page-node-id="gzhV5CeTB72Rkr4uKBVtyi" class="sheet-grabber"></div>
+      <div data-page-node-id="7daBOVP3oUCVaZDCHqMiNe" class="sheet-header">
+        <button data-page-node-id="Ed3L8zRdmLD3BbSWBc0SGv" class="sheet-close" id="wxImportClose" type="button"><!--pnid:6qXd6aoRn6OwjVI6vRAEnl-->✕</button>
+        <div data-page-node-id="o7pbVxKxpR8g69htwsIeRW" class="sheet-title"><!--pnid:jDPn1uTkdiCvws3gznSImq-->导入微信账单</div>
+        <button data-page-node-id="HaIynWNrdsR3VAkSMemzig" class="sheet-save" id="wxImportConfirm" type="button"><!--pnid:0gveT7VHL1qhdaL8swuTYv-->确认导入</button>
+      </div>
+      <p data-page-node-id="xi9ZAAPtVe8ZQ7WKD12mUi" class="feedback-tip"><!--pnid:vEKNW1ktkPWtbENDM1SmqM-->已按交易单号去重，只会导入新账单。支付方式统一记为「微信」，分类根据商品名称自动匹配。</p>
+      <div data-page-node-id="GIvreAdg0oSyvUWZ3NjRc0" class="wx-import-summary" id="wxImportSummary"></div>
+      <div data-page-node-id="25ALlIa8slzT9Ugc50Rxpn" class="wx-import-list" id="wxImportList"></div>
+      <label data-page-node-id="ByDQqgZqPpDbit1giGPqWu" class="wx-import-check"><input data-page-node-id="BifGWau8HlCGco90g7BTIq" checked id="wxSyncBalance" type="checkbox"><!--pnid:ZweNhYW49xJNDSIQhmnTCM--> 按账单净额自动更新微信余额</label>
+    </div>
+  </div>
+
+  <div data-page-node-id="AutoBridgeOverlay00000001" class="sheet-overlay hidden" id="autoBridgeOverlay">
+    <div data-page-node-id="AutoBridgeOverlay00000002" class="sheet">
+      <div data-page-node-id="AutoBridgeOverlay00000003" class="sheet-grabber"></div>
+      <div data-page-node-id="AutoBridgeOverlay00000004" class="sheet-header">
+        <button data-page-node-id="AutoBridgeOverlay00000005" class="sheet-close" id="autoBridgeClose" type="button"><!--pnid:UudepZSJx9QBYt7fq1DJHx-->✕</button>
+        <div data-page-node-id="AutoBridgeOverlay00000006" class="sheet-title"><!--pnid:K8o9AC3wxEfoJolSNUm0QE-->支付自动记账设置</div>
+        <span data-page-node-id="AutoBridgeOverlay00000007" class="sheet-header-spacer"></span>
+      </div>
+      <p data-page-node-id="AutoBridgeOverlay00000008" class="feedback-tip"><!--pnid:mIwEBgs6p31EuoMdMXYcWm-->先在上方生成令牌，再把配置链接填进手机自动化。微信和支付宝不开放个人支付接口，因此需要在收到支付通知时由自动化打开这条链接。</p>
+      <div data-page-node-id="AutoBridgeOverlay00000009" class="bridge-steps">
+        <b data-page-node-id="AutoBridgeOverlay00000010"><!--pnid:dUnVB8CYf1DojI8FXbYPJS-->iPhone 快捷指令</b>
+        <span data-page-node-id="AutoBridgeOverlay00000011"><!--pnid:LKeeEZgYm0IIjMOk6igpzm-->新建个人自动化 → 收到通知 → 发信人选微信或支付宝 → 获取通知内容并提取金额 → 打开 URL 填入配置链接 → 关闭运行前询问。</span>
+        <b data-page-node-id="AutoBridgeOverlay00000012"><!--pnid:HRZwRaCigPf33T0q5vq7Rt-->安卓 Tasker 或 MacroDroid</b>
+        <span data-page-node-id="AutoBridgeOverlay00000013"><!--pnid:s6nTUmclBlPOr4FoqXcwsI-->新建通知事件 → 选择微信或支付宝 → 用正则提取金额 → 打开链接填入配置链接 → 授予通知读取权限并启用。</span>
+        <b data-page-node-id="AutoBridgeOverlay00000014"><!--pnid:Vhc9RDyZv0w21YtYYVHFfs-->链接参数</b>
+        <span data-page-node-id="AutoBridgeOverlay00000015"><!--pnid:2BNWeLtSfXw3BoUARflk1m-->amt 金额，cat 分类，note 备注，pay 渠道，type 可选 income，k 每次支付的唯一编号用于去重。令牌不要发给别人。</span>
+      </div>
+      <div data-page-node-id="AutoBridgeOverlay00000016" class="bridge-template" id="autoBridgeTemplate"></div>
+    </div>
+  </div>
+
+  <div data-page-node-id="AskConfirmOverlay00000001" class="sheet-overlay hidden" id="askConfirmOverlay">
+    <div data-page-node-id="AskConfirmOverlay00000002" class="sheet confirm-sheet">
+      <div data-page-node-id="AskConfirmOverlay00000003" class="sheet-grabber"></div>
+      <div data-page-node-id="AskConfirmOverlay00000004" class="sheet-header">
+        <button data-page-node-id="AskConfirmOverlay00000005" class="sheet-close" id="askConfirmCancel" type="button"><!--pnid:k96sStJdSZ5M2OqTyWuxGE-->✕</button>
+        <div data-page-node-id="AskConfirmOverlay00000006" class="sheet-title"><!--pnid:dcfCvd6X2ZR0QGVF67H9Cp-->请确认</div>
+        <span data-page-node-id="AskConfirmOverlay00000007" class="sheet-header-spacer"></span>
+      </div>
+      <p data-page-node-id="AskConfirmOverlay00000008" class="confirm-message" id="askConfirmMessage"></p>
+      <button data-page-node-id="AskConfirmOverlay00000009" class="sheet-save confirm-yes" id="askConfirmYes" type="button"><!--pnid:q9KxFMRCPAbpdtWiruRhvA-->确认删除</button>
+    </div>
+  </div>
+
+  <div data-page-node-id="Pi3RpC6iA0J2wfzAk5Eja6" class="toast hidden" id="toast"></div>
+
+  <script data-page-node-id="LCNJynpcODXdyjAR1jE7Wb" src="app.js?v=18"></script>
+</body>
+</html>

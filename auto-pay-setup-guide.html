@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DeepFinance 支付自动记账配置教程</title>
+<style>
+  :root {
+    --primary: #1a3a7a;
+    --accent: #2563eb;
+    --bg: #f4f7fc;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --line: #e2e8f0;
+    --code: #0f172a;
+    --ok: #0d7a52;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 18px; background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    line-height: 1.7;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; }
+  header {
+    background: linear-gradient(135deg, #142a5c, #1e4fa3); color: #fff;
+    border-radius: 18px; padding: 22px; margin-bottom: 16px;
+  }
+  header h1 { margin: 0 0 6px; font-size: 21px; }
+  header p { margin: 0; font-size: 13px; opacity: .85; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+    padding: 18px; margin-bottom: 14px;
+  }
+  h2 { font-size: 16px; margin: 0 0 12px; color: var(--primary); }
+  h3 { font-size: 14px; margin: 18px 0 8px; color: var(--accent); }
+  p { margin: 8px 0; font-size: 14px; }
+  .step { display: flex; gap: 10px; margin: 9px 0; font-size: 14px; }
+  .num {
+    flex: 0 0 24px; height: 24px; border-radius: 50%; background: var(--accent);
+    color: #fff; font-size: 12px; font-weight: 700; text-align: center; line-height: 24px;
+  }
+  .code {
+    background: var(--code); color: #e2e8f0; border-radius: 10px; padding: 12px 14px;
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12px;
+    word-break: break-all; line-height: 1.8; margin: 10px 0;
+  }
+  .code .hl { color: #7dd3fc; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8px; }
+  th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: #f1f5f9; color: var(--primary); }
+  .note {
+    background: #fff7ed; border-left: 3px solid #f59e0b; border-radius: 8px;
+    padding: 10px 12px; font-size: 13px; margin: 12px 0;
+  }
+  .ok {
+    background: #ecfdf5; border-left: 3px solid var(--ok); border-radius: 8px;
+    padding: 10px 12px; font-size: 13px; margin: 12px 0;
+  }
+  a { color: var(--accent); word-break: break-all; }
+  .tag { display: inline-block; background: #e0f2fe; color: #075985; border-radius: 6px; padding: 1px 7px; font-size: 12px; font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>DeepFinance 支付自动记账</h1>
+  <p>手机自动化配置教程 · 收到支付通知后自动记一笔</p>
+</header>
+
+<div class="card">
+  <h2>一、先拿到你的专属配置链接</h2>
+  <div class="step"><span class="num">1</span><div>手机浏览器打开应用：<a href="https://expense-tracker-28337.app.workbuddy.host/?sharecode=DC6WONLRB2">https://expense-tracker-28337.app.workbuddy.host/?sharecode=DC6WONLRB2</a></div></div>
+  <div class="step"><span class="num">2</span><div>底部进入「我的」→ 找到「支付自动记账」卡片。</div></div>
+  <div class="step"><span class="num">3</span><div>点「生成令牌」，再点「复制配置链接」。这条链接就是你的专属链接，<b>每台设备、每个浏览器都不同</b>。</div></div>
+  <div class="note">令牌只存在你当前浏览器里，请不要发给别人。换手机或清理浏览器数据后需要重新生成。</div>
+  <p>复制出来的链接格式如下，其中 <span class="hl">TOKEN</span> 是你自己的令牌：</p>
+  <div class="code">https://expense-tracker-28337.app.workbuddy.host/?sharecode=DC6WONLRB2&amp;auto=1&amp;token=<span class="hl">TOKEN</span>&amp;amt=金额&amp;cat=分类&amp;note=备注&amp;pay=微信&amp;k=唯一编号</div>
+  <div class="ok">链接里已包含 <span class="tag">sharecode=DC6WONLRB2</span> 公开访问码，这是手机端能打开的关键，不要删掉。</div>
+</div>
+
+<div class="card">
+  <h2>二、链接参数说明</h2>
+  <table>
+    <tr><th>参数</th><th>含义</th><th>示例</th></tr>
+    <tr><td>token</td><td>你的专属令牌，必填</td><td>应用内复制得到</td></tr>
+    <tr><td>auto</td><td>固定为 1，表示自动记账</td><td>1</td></tr>
+    <tr><td>amt</td><td>金额，必填，纯数字</td><td>26.80</td></tr>
+    <tr><td>cat</td><td>分类，可选，不填默认餐饮</td><td>餐饮 / 交通 / 购物</td></tr>
+    <tr><td>note</td><td>备注，可选</td><td>微信支付</td></tr>
+    <tr><td>pay</td><td>渠道，可选，默认微信</td><td>微信 / 支付宝 / 银行卡</td></tr>
+    <tr><td>type</td><td>可选，填 income 表示收入</td><td>income</td></tr>
+    <tr><td>k</td><td>唯一编号，强烈建议填，用于去重</td><td>时间戳或订单号</td></tr>
+  </table>
+  <div class="note">配置时把「金额」「分类」这些中文占位符替换成自动化变量。每次支付让 k 取不同值，例如用当前时间戳，这样即使链接被重复打开也不会重复记账。</div>
+</div>
+
+<div class="card">
+  <h2>三、iPhone 快捷指令配置</h2>
+  <div class="step"><span class="num">1</span><div>打开「快捷指令」App → 底部「自动化」→ 右上角「＋」→ 创建个人自动化。</div></div>
+  <div class="step"><span class="num">2</span><div>事件选「收到通知」→ 发信人选「微信」或「支付宝」→ 完成。</div></div>
+  <div class="step"><span class="num">3</span><div>添加操作「获取通知的内容」，拿到通知文字。</div></div>
+  <div class="step"><span class="num">4</span><div>添加操作「匹配文本」，从通知文字里提取金额数字，例如匹配 <span class="tag">¥(\d+\.?\d*)</span>。</div></div>
+  <div class="step"><span class="num">5</span><div>添加操作「打开 URL」，填入你的专属配置链接，把 amt 后面换成上一步提取的金额，k 后面换成当前时间戳。</div></div>
+  <div class="step"><span class="num">6</span><div>关闭「运行前询问」，完成。之后收到支付通知就会自动打开链接记账。</div></div>
+  <div class="note">iOS 的「打开 URL」会短暂跳到浏览器，无法做到完全静默。这是系统限制。</div>
+</div>
+
+<div class="card">
+  <h2>四、安卓配置（Tasker / MacroDroid）</h2>
+  <h3>Tasker</h3>
+  <div class="step"><span class="num">1</span><div>新建配置文件 → 事件 → 通知 → 选择微信或支付宝，勾选「仅匹配指定应用」。</div></div>
+  <div class="step"><span class="num">2</span><div>用变量搜索或正则从通知文字中提取金额。</div></div>
+  <div class="step"><span class="num">3</span><div>新建任务 → 动作「打开链接」，填入专属配置链接，amt 用提取的金额变量，k 用时间戳变量。</div></div>
+  <div class="step"><span class="num">4</span><div>授予 Tasker「通知读取」权限并启用配置文件。</div></div>
+  <h3>MacroDroid</h3>
+  <div class="step"><span class="num">1</span><div>添加宏 → 触发器「通知已收到」→ 选择微信或支付宝。</div></div>
+  <div class="step"><span class="num">2</span><div>添加动作「从文本中提取」或「正则表达式」取金额。</div></div>
+  <div class="step"><span class="num">3</span><div>添加动作「打开网址」，填入专属配置链接并用变量替换 amt 和 k。</div></div>
+  <div class="step"><span class="num">4</span><div>启用宏，按提示授予通知访问权限。</div></div>
+</div>
+
+<div class="card">
+  <h2>五、常见问题</h2>
+  <p><b>打开链接提示令牌无效？</b> 说明链接里的 token 和当前浏览器里的不一致，回到应用重新复制配置链接。</p>
+  <p><b>记账成功但手机端看不到？</b> 这笔账单记在打开链接的那个浏览器里。需要云同步的话，请先在该浏览器登录，再使用自动记账。</p>
+  <p><b>通知格式变了，提取不到金额？</b> 微信和支付宝会调整通知文案，需要回到快捷指令或 Tasker 里调整匹配规则。</p>
+  <p><b>想记收入？</b> 在链接里加 <span class="tag">&amp;type=income</span>，并把 cat 改成收入分类，例如「生活费」。</p>
+  <div class="note">微信和支付宝不开放个人支付接口，所以这是「读取支付通知 + 自动打开链接」的方案，不是系统级静默推送。通知权限和浏览器登录状态是必需的。</div>
+</div>
+
+</div>
+</body>
+</html>
